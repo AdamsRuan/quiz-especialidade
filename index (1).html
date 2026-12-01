@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qual especialidade médica combina com você?</title>
+<meta name="description" content="Teste de afinidade com 40 especialidades médicas. Responda 40 afirmações e descubra quais combinam com o seu perfil.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qual especialidade médica combina com você?">
+<meta property="og:description" content="40 afirmações, 40 especialidades. Descubra sua afinidade em cerca de 6 minutos.">
+<meta name="theme-color" content="#0e7a6b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A9%BA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1c2827;--mut:#5b6968;--ac:#0e7a6b;--ac2:#e3f2ee;--bd:#dce2df;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a19;--card:#1b2625;--ink:#e8efee;--mut:#9fb0ae;--ac:#4cc3b0;--ac2:#1f3532;--bd:#2c3b39;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a19;--card:#1b2625;--ink:#e8efee;--mut:#9fb0ae;--ac:#4cc3b0;--ac2:#1f3532;--bd:#2c3b39;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font:700 1.7rem/1.2 Georgia,"Times New Roman",serif;margin:8px 0 12px}
+h2{font:600 1.15rem/1.3 Georgia,serif;margin:24px 0 10px}
+p{margin:0 0 12px}.mut{color:var(--mut);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:12px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:13px 14px;margin-bottom:8px}
+.btn:hover,.btn:focus-visible{border-color:var(--ac);outline:none}
+.btn.sel{background:var(--ac2);border-color:var(--ac);font-weight:600}
+.pri{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:13px 20px;font-weight:600;text-align:center}
+:root[data-theme="dark"] .pri{color:#0b1514}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pri{color:#0b1514}}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.back{background:none;border:0;color:var(--mut);padding:6px 0}
+.q{font:600 1.25rem/1.35 Georgia,serif;margin:22px 0 18px}
+.n{font-weight:700;color:var(--ac)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--ac);font-weight:600;padding:6px 0}
+.li{padding:8px 0;border-bottom:1px solid var(--bd)}.li:last-child{border:0}
+.tr{margin:8px 0}.tr small{display:block;color:var(--mut)}
+</style></head><body><main id="app"></main>
+<script>
+const K="MDUVETPLSCIG";
+const TR={M:"Mão na massa e procedimentos",D:"Raciocínio diagnóstico",U:"Urgência e pressão",V:"Vínculo longo com o paciente",E:"Escuta e profundidade emocional",T:"Tecnologia e imagem",P:"Precisão e detalhe fino",L:"Rotina previsível",S:"Saúde coletiva e social",C:"Ciência e pesquisa",I:"Início da vida e infância",G:"Idosos e fim da vida"};
+const OP=[["Concordo plenamente",2],["Concordo",1],["Talvez",0],["Discordo",-1],["Discordo totalmente",-2]];
+const Q=[
+["Quando monto ou conserto algo com as mãos, perco a noção do tempo.","M"],
+["Prefiro ver o resultado de uma ação no mesmo dia a esperar semanas por uma resposta.","M,-V"],
+["Ficar horas só conversando e examinando, sem “fazer” nada com as mãos, me deixaria inquieto(a).","M"],
+["Um caso sem explicação óbvia me prende mais do que um caso bem definido.","D"],
+["Prefiro seguir um protocolo estabelecido a investigar hipóteses raras.","-D"],
+["Fico incomodado(a) com uma pergunta sem resposta até entender o mecanismo por trás dela.","D,C"],
+["Fico mais lúcido(a) quando várias coisas acontecem ao mesmo tempo.","U"],
+["Decisões que precisam ser tomadas em minutos me estimulam mais do que me desgastam.","U"],
+["Prefiro uma semana planejada a uma semana cheia de imprevistos.","-U,L"],
+["Reencontrar a mesma pessoa por anos e ver sua história mudar me interessa.","V"],
+["Atender alguém uma única vez e seguir adiante não me incomodaria.","-V"],
+["Lembro com facilidade detalhes da vida das pessoas que conheço.","V,E"],
+["As pessoas costumam me contar coisas que não contaram a mais ninguém.","E"],
+["Silêncios longos numa conversa me deixam confortável.","E"],
+["Acho mais fácil lidar com um problema técnico do que com um problema de sentimentos.","-E"],
+["Gosto de passar horas olhando imagens, gráficos ou telas atrás de um padrão.","T,P"],
+["Trabalhar com pouca interação humana durante o dia não me incomodaria.","T,-E"],
+["Me fascina como equipamentos mudam o que conseguimos enxergar dentro do corpo.","T"],
+["Percebo diferenças mínimas que os outros deixam passar, como um tom de cor ou um milímetro.","P"],
+["Capricho nos acabamentos mesmo quando ninguém vai notar.","P"],
+["Horários previsíveis para a vida fora do trabalho pesam muito nas minhas escolhas.","L"],
+["Abriria mão de parte do meu tempo livre por um trabalho que me desafiasse mais.","-L"],
+["Um problema que afeta milhares de pessoas me incomoda mais do que o de uma só.","S"],
+["Prefiro trabalhar onde há poucos recursos e minha diferença é visível.","S"],
+["Imagino meu trabalho muito mais num consultório do que em ações de bairro ou cidade.","-S"],
+["Leio artigos científicos por curiosidade, mesmo sem precisar.","C"],
+["Prefiro aplicar o que já se sabe a descobrir o que ainda não se sabe.","-C"],
+["Brincar e conversar com crianças me renova, mesmo em dias cansativos.","I"],
+["Cuidar de alguém no começo da vida me toca mais do que no fim dela.","I,-G"],
+["Me sinto útil quando alguém ainda tem a vida inteira pela frente.","I"],
+["Procuro ouvir histórias de pessoas mais velhas.","G"],
+["Consigo conviver com perdas e limitações do corpo sem me abalar.","G,E"],
+["Me sinto útil quando ajudo alguém a ter conforto nos últimos tempos de vida.","G"],
+["Me sinto bem sendo quem decide e assume a responsabilidade final num momento crítico.","U"],
+["Funciono melhor como peça de uma equipe grande do que como figura central.","-V"],
+["Me desanimo quando um problema não tem solução definitiva, apenas controle ao longo do tempo.","-V"],
+["Mexer na aparência das pessoas, mesmo sem doença, me parece valioso.","P"],
+["Me interesso por como lei, ética e sociedade se cruzam com a saúde.","S,C"],
+["Gosto de ritmo irregular: períodos muito intensos seguidos de folga.","U,-L"]
+];
+/* ordem dos dígitos: M D U V E T | P L S C I G (0 a 3) */
+const SP=[
+"Clínica Médica|Visão global do adulto e raciocínio sobre casos complexos.|031320021102",
+"Medicina de Família e Comunidade|Cuidado contínuo da pessoa, da família e do território.|121330023022",
+"Pediatria|Acompanhar o crescimento e cuidar de crianças e famílias.|122330022130",
+"Ginecologia e Obstetrícia|Saúde da mulher, partos e cirurgias.|313220111020",
+"Cirurgia Geral|Resolver problemas do abdome e de urgência com as mãos.|323110201101",
+"Ortopedia e Traumatologia|Ossos, articulações e reconstrução do movimento.|312111210011",
+"Cardiologia|Fisiologia do coração, exames e doenças crônicas.|132212111202",
+"Neurologia|Diagnóstico por raciocínio fino do sistema nervoso.|031222110302",
+"Psiquiatria|Mente, comportamento e vínculo terapêutico.|031330021212",
+"Dermatologia|Pele, procedimentos e estética com bom equilíbrio de vida.|220211330111",
+"Oftalmologia|Precisão microscópica com cirurgias e consultório.|220212330112",
+"Otorrinolaringologia|Ouvido, nariz e garganta, clínica e cirurgia.|321211220121",
+"Urologia|Clínica e cirurgia do trato urinário e da saúde do homem.|321211220102",
+"Anestesiologia|Fisiologia em tempo real e segurança do paciente na cirurgia.|323012210101",
+"Radiologia e Diagnóstico por Imagem|Decifrar o corpo por tomografia, ressonância e ultrassom.|030003330201",
+"Patologia|Diagnóstico definitivo ao microscópio e nas biópsias.|030003330300",
+"Medicina Intensiva|Pacientes críticos, tecnologia e decisões complexas.|233123100202",
+"Medicina de Emergência|Decisões rápidas diante do imprevisível.|323021011111",
+"Infectologia|Doenças infecciosas, epidemias e saúde pública.|032221013311",
+"Endocrinologia|Hormônios, metabolismo e acompanhamento a longo prazo.|030321031211",
+"Gastroenterologia|Sistema digestivo, endoscopia e fígado.|231212120101",
+"Nefrologia|Rins, equilíbrio ácido-base e doenças crônicas.|132312010202",
+"Pneumologia|Pulmões, doenças respiratórias e cuidados críticos.|132212021202",
+"Reumatologia|Doenças autoimunes, diagnósticos intrincados e vínculo longo.|030321030302",
+"Hematologia|Doenças do sangue, laboratório e casos graves.|132322110311",
+"Oncologia Clínica|Tratar o câncer com ciência e acompanhamento próximo.|031331011302",
+"Geriatria|Cuidado integral e funcionalidade da pessoa idosa.|030330022103",
+"Medicina Paliativa|Conforto, comunicação e dignidade na doença grave.|021330012103",
+"Medicina Legal e Perícia|Medicina aplicada à lei, laudos e investigação.|020011232100",
+"Medicina do Trabalho|Saúde de quem trabalha e prevenção de riscos.|020110133100",
+"Saúde Pública e Medicina Preventiva|Políticas, epidemiologia e saúde das populações.|021011023311",
+"Medicina Esportiva|Desempenho, lesões e saúde de atletas.|221221121200",
+"Cirurgia Plástica|Reconstrução e estética com precisão cirúrgica.|311220310100",
+"Cirurgia Vascular|Vasos sanguíneos, urgências e técnicas variadas.|323212200102",
+"Neurocirurgia|Cirurgia do cérebro e da coluna em alta complexidade.|333113300201",
+"Cirurgia Cardiovascular|Operar o coração e grandes vasos sob pressão.|323113300211",
+"Cirurgia Pediátrica|Operar crianças desde recém-nascidos.|323121200130",
+"Cirurgia de Cabeça e Pescoço|Tumores e reconstruções de alta precisão.|322112300201",
+"Coloproctologia|Cólon, reto e ânus: clínica e cirurgia.|321211220101",
+"Mastologia|Mama, câncer e cirurgia com vínculo próximo.|321331212200",
+"Alergia e Imunologia|Reações do sistema imune e acompanhamento longo.|031311131320",
+"Genética Médica|Doenças hereditárias, aconselhamento e ciência.|030232231330"
+];
+const app=document.getElementById("app");
+let order=[],i=0,ans={};
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function intro(){
+ app.innerHTML=`<h1>Qual especialidade médica combina com você?</h1>
+ <p class="mut">${Q.length} afirmações sobre o seu jeito de pensar, trabalhar e se relacionar. Nada de pergunta com resposta “certa”: responda pelo que é mais a sua cara, não pelo que parece melhor.</p>
+ <div class="card"><p><b>${SP.length} especialidades</b> comparadas com o seu perfil em 12 dimensões, como raciocínio diagnóstico, urgência, vínculo, procedimentos e rotina.</p>
+ <p class="mut" style="margin:0">Leva uns 6 minutos. É uma ferramenta de orientação, não de decisão: estágios, plantões e conversas com residentes pesam mais.</p></div>
+ <button class="pri" id="go">Começar</button>`;
+ document.getElementById("go").onclick=start;
+}
+function start(){
+ order=Q.map((_,k)=>k);
+ for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}
+ i=0;ans={};ask();window.scrollTo(0,0);
+}
+function ask(){
+ const id=order[i],pct=Math.round(i/order.length*100);
+ app.innerHTML=`<div class="top"><button class="back" id="bk">${i?"← Voltar":"← Início"}</button><span class="mut"><span class="n">${i+1}</span> de ${order.length}</span></div>
+ <div class="bar"><i style="width:${pct}%"></i></div>
+ <p class="q">${esc(Q[id][0])}</p>
+ ${OP.map(([t,v])=>`<button class="btn${ans[id]===v?" sel":""}" data-v="${v}">${t}</button>`).join("")}`;
+ document.getElementById("bk").onclick=()=>{if(i){i--;ask()}else intro()};
+ app.querySelectorAll(".btn").forEach(b=>b.onclick=()=>{ans[id]=+b.dataset.v;i++;i<order.length?ask():result()});
+}
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function result(){
+ const s={},n={};for(const k of K){s[k]=0;n[k]=0}
+ Q.forEach((q,j)=>{if(ans[j]===undefined)return;q[1].split(",").forEach(t=>{const ng=t[0]==="-",k=ng?t[1]:t;s[k]+=ng?-ans[j]:ans[j];n[k]++})});
+ const u=[...K].map(k=>n[k]?(s[k]/n[k]+2)/4:.5),mu=mean(u);
+ const R=SP.map(r=>{const [name,desc,d]=r.split("|"),w=[...d].map(Number),mw=mean(w);let a=0,b=0,c=0;
+  for(let k=0;k<12;k++){const x=u[k]-mu,y=w[k]-mw;a+=x*y;b+=x*x;c+=y*y}
+  const r2=b&&c?a/Math.sqrt(b*c):0;return{name,desc,p:Math.round((r2+1)*50)}}).sort((x,y)=>y.p-x.p);
+ const card=(r,k)=>`<div class="card"><div class="row"><b>${k+1}. ${r.name}</b><span class="n">${r.p}%</span></div><div class="bar" style="margin:8px 0"><i style="width:${r.p}%"></i></div><span class="mut">${r.desc}</span></div>`;
+ app.innerHTML=`<h1>Seu resultado</h1>
+ <p class="mut">Afinidade é a semelhança entre o seu perfil e o de cada especialidade, não uma nota de aptidão.</p>
+ ${R.slice(0,5).map(card).join("")}
+ <details><summary>Ver as ${R.length} especialidades</summary><div class="card">${R.map((r,k)=>`<div class="li"><div class="row"><span>${k+1}. ${r.name}</span><span class="n">${r.p}%</span></div></div>`).join("")}</div></details>
+ <h2>Seu perfil</h2><div class="card">${[...K].map((k,j)=>({k,v:u[j]})).sort((x,y)=>y.v-x.v).map(o=>`<div class="tr"><div class="row"><span>${TR[o.k]}</span><span class="mut">${Math.round(o.v*100)}</span></div><div class="bar"><i style="width:${Math.round(o.v*100)}%"></i></div></div>`).join("")}</div>
+ <p class="mut">Use isso como ponto de partida: vale conferir as especialidades do topo em estágios e conversando com quem já atua nelas.</p>
+ <button class="pri" id="rs">Refazer o teste</button>`;
+ document.getElementById("rs").onclick=start;window.scrollTo(0,0);
+}
+intro();
+</script></body></html>
