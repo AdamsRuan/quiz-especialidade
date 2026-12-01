@@ -2,10 +2,10 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Qual especialidade médica combina com você?</title>
-<meta name="description" content="Teste de afinidade com 40 especialidades médicas. Responda 40 afirmações e descubra quais combinam com o seu perfil.">
+<meta name="description" content="Teste de afinidade com 40 especialidades médicas. Responda 40 ou 100 afirmações e descubra quais combinam com o seu perfil.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Qual especialidade médica combina com você?">
-<meta property="og:description" content="40 afirmações, 40 especialidades. Descubra sua afinidade em cerca de 6 minutos.">
+<meta property="og:description" content="Versão rápida (40) ou completa (100 afirmações). Descubra sua afinidade com 40 especialidades.">
 <meta name="theme-color" content="#0e7a6b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A9%BA%3C/text%3E%3C/svg%3E">
 <style>
@@ -80,8 +80,70 @@ const Q=[
 ["Me desanimo quando um problema não tem solução definitiva, apenas controle ao longo do tempo.","-V"],
 ["Mexer na aparência das pessoas, mesmo sem doença, me parece valioso.","P"],
 ["Me interesso por como lei, ética e sociedade se cruzam com a saúde.","S,C"],
-["Gosto de ritmo irregular: períodos muito intensos seguidos de folga.","U,-L"]
+["Gosto de ritmo irregular: períodos muito intensos seguidos de folga.","U,-L"],
+["Prefiro tarefas em que o resultado depende da firmeza das minhas mãos.","M"],
+["Aprender um gesto técnico novo e repeti-lo até ficar perfeito me dá prazer.","M,P"],
+["Em trabalhos em grupo, costumo ser quem executa, não quem planeja.","M,-D"],
+["Ficar parado(a) analisando me cansa mais do que agir.","M,U"],
+["Esportes, instrumentos ou artesanato fazem parte da minha rotina.","M"],
+["Me imagino orgulhoso(a) de uma habilidade que só se aprende com anos de prática manual.","M,P"],
+["Gosto de jogos de lógica, mistérios e enigmas.","D"],
+["Quando alguém me entrega a resposta pronta, perco o interesse.","D"],
+["Mudo de opinião com facilidade quando aparece um dado novo.","D,C"],
+["Antes de escolher uma explicação, gosto de listar várias possíveis.","D"],
+["Prefiro estudar assuntos que exigem conectar vários sistemas ao mesmo tempo.","D"],
+["Acertar um diagnóstico difícil me daria mais satisfação do que executar bem um procedimento.","D,-M"],
+["Detalhes que não se encaixam numa história me incomodam até eu entender.","D"],
+["Em momentos de crise, costumo ficar calmo(a) enquanto os outros se agitam.","U"],
+["Trabalhar de madrugada, em plantões intensos, não me assusta.","U,-L"],
+["Perder o controle de uma situação me deixa muito ansioso(a).","-U"],
+["Fico mais satisfeito(a) quando conheço a história inteira de alguém do que só o problema atual.","V"],
+["Me importo em saber como a pessoa está meses depois de um atendimento.","V"],
+["Não preciso de relação duradoura para fazer um bom trabalho.","-V"],
+["Acompanhar famílias por gerações me parece bonito.","V,S"],
+["Percebo quando alguém está mal mesmo que diga que está tudo bem.","E"],
+["Dar uma notícia difícil a alguém me parece parte importante do trabalho, não o pior dela.","E"],
+["Lidar com o sofrimento emocional dos outros por muito tempo me cansa.","-E"],
+["Prefiro conversar com alguém que está triste a resolver um problema prático.","E"],
+["Costumo ser a pessoa a quem os amigos pedem conselho.","E"],
+["Me sinto desconfortável quando alguém chora na minha frente.","-E"],
+["Gosto de aprender a usar softwares e equipamentos complexos.","T"],
+["Confio mais em dados e exames do que no que a pessoa relata.","T,-E"],
+["Acompanhar novidades de tecnologia e inteligência artificial é um hobby para mim.","T"],
+["Posso passar muitas horas concentrado(a) em silêncio diante de uma tela.","T"],
+["O resultado de um exame vale mais para mim do que a impressão do momento.","T,D"],
+["Me interesso por como sensores e máquinas medem o que o olho não vê.","T"],
+["Pequenos erros de alinhamento ou de acabamento me incomodam.","P"],
+["Fico satisfeito(a) quando algo fica perfeitamente simétrico.","P"],
+["Resultados “bons o suficiente” me bastam.","-P"],
+["Tenho paciência com trabalhos lentos e minuciosos.","P"],
+["Gosto de saber exatamente a que horas termino meu dia.","L"],
+["Ter finais de semana livres é inegociável para mim.","L"],
+["Planejo viagens e compromissos com bastante antecedência.","L"],
+["Aceito de bom grado que o trabalho invada a minha vida pessoal.","-L"],
+["Prefiro previsibilidade de horários e renda a oportunidades maiores com incerteza.","L"],
+["Fico indignado(a) com desigualdades no acesso à saúde.","S"],
+["Prefiro prevenir um problema para muitos a tratar um caso individual.","S"],
+["Me interessa entender como decisões de governo afetam a vida das pessoas.","S"],
+["Voluntariado e ações comunitárias me dão energia.","S"],
+["Me vejo trabalhando numa instituição pública.","S"],
+["Gosto de ler a fundo sobre um assunto até esgotar o que se sabe.","C"],
+["Questiono o que me dizem até ver a evidência.","C"],
+["Participar de uma pesquisa que só dará resultado em anos me atrai.","C"],
+["Estatística e metodologia científica me interessam de verdade.","C"],
+["Prefiro seguir a rotina estabelecida a testar novas ideias.","-C"],
+["Me comovo com histórias de crianças que superam doenças.","I"],
+["Gosto de explicar coisas de forma simples para quem está começando.","I"],
+["Trabalhar com famílias inteiras, e não só com uma pessoa, me agrada.","I,V"],
+["Ver o desenvolvimento de alguém ao longo dos anos me fascina.","I,V"],
+["Tenho paciência com quem ainda não sabe se expressar bem.","I"],
+["Me sinto à vontade com pessoas que têm várias doenças ao mesmo tempo.","G"],
+["Respeito a decisão de quem escolhe não se tratar do jeito que eu faria.","G,E"],
+["Pensar em envelhecimento e finitude me desperta mais curiosidade do que medo.","G"],
+["Prefiro melhorar a qualidade de vida a prolongar a vida a qualquer custo.","G"],
+["Gosto de não saber o que o dia vai trazer, mesmo que seja cansativo.","U,-L"]
 ];
+const QUICK=40;
 /* ordem dos dígitos: M D U V E T | P L S C I G (0 a 3) */
 const SP=[
 "Clínica Médica|Visão global do adulto e raciocínio sobre casos complexos.|031320021102",
@@ -132,14 +194,15 @@ let order=[],i=0,ans={};
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function intro(){
  app.innerHTML=`<h1>Qual especialidade médica combina com você?</h1>
- <p class="mut">${Q.length} afirmações sobre o seu jeito de pensar, trabalhar e se relacionar. Nada de pergunta com resposta “certa”: responda pelo que é mais a sua cara, não pelo que parece melhor.</p>
- <div class="card"><p><b>${SP.length} especialidades</b> comparadas com o seu perfil em 12 dimensões, como raciocínio diagnóstico, urgência, vínculo, procedimentos e rotina.</p>
- <p class="mut" style="margin:0">Leva uns 6 minutos. É uma ferramenta de orientação, não de decisão: estágios, plantões e conversas com residentes pesam mais.</p></div>
- <button class="pri" id="go">Começar</button>`;
- document.getElementById("go").onclick=start;
+ <p class="mut">Afirmações sobre o seu jeito de pensar, trabalhar e se relacionar. Não há resposta “certa”: responda pelo que é mais a sua cara, não pelo que parece melhor.</p>
+ <button class="btn" id="q1"><b>Rápido</b> · ${QUICK} afirmações · cerca de 6 minutos<br><span class="mut">Uma boa ideia geral do seu perfil.</span></button>
+ <button class="btn" id="q2"><b>Completo</b> · ${Q.length} afirmações · cerca de 15 minutos<br><span class="mut">Mais fiel: cada dimensão do perfil é medida várias vezes.</span></button>
+ <div class="card" style="margin-top:14px"><p class="mut" style="margin:0"><b>${SP.length} especialidades</b> comparadas com o seu perfil em 12 dimensões, como raciocínio diagnóstico, urgência, vínculo, procedimentos e rotina. É uma ferramenta de orientação, não de decisão: estágios, plantões e conversas com residentes pesam mais.</p></div>`;
+ document.getElementById("q1").onclick=()=>start(QUICK);
+ document.getElementById("q2").onclick=()=>start(Q.length);
 }
-function start(){
- order=Q.map((_,k)=>k);
+function start(n){
+ order=Q.map((_,k)=>k).slice(0,n);
  for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}
  i=0;ans={};ask();window.scrollTo(0,0);
 }
@@ -168,7 +231,7 @@ function result(){
  <h2>Seu perfil</h2><div class="card">${[...K].map((k,j)=>({k,v:u[j]})).sort((x,y)=>y.v-x.v).map(o=>`<div class="tr"><div class="row"><span>${TR[o.k]}</span><span class="mut">${Math.round(o.v*100)}</span></div><div class="bar"><i style="width:${Math.round(o.v*100)}%"></i></div></div>`).join("")}</div>
  <p class="mut">Use isso como ponto de partida: vale conferir as especialidades do topo em estágios e conversando com quem já atua nelas.</p>
  <button class="pri" id="rs">Refazer o teste</button>`;
- document.getElementById("rs").onclick=start;window.scrollTo(0,0);
+ document.getElementById("rs").onclick=intro;window.scrollTo(0,0);
 }
 intro();
 </script></body></html>
